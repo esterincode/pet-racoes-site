@@ -1,0 +1,204 @@
+/* 1. RESET BÁSICO (Tira as margens padrão do navegador) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 2. VARIÁVEIS DE CORES (Facilita se você quiser mudar as cores da marca depois) */
+:root {
+    --cor-primaria: #f39c12; /* Laranja Vibrante - Pet */
+    --cor-secundaria: #2c3e50; /* Azul Escuro - Passa credibilidade */
+    --cor-fundo: #f4f6f7;
+    --cor-texto: #333;
+    --cor-whatsapp: #25D366; /* Verde Oficial do WhatsApp */
+}
+
+/* 3. CABEÇALHO E MENU */
+header {
+    background-color: var(--cor-secundaria);
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky; /* Mantém o menu fixo no topo ao rolar a página */
+    top: 0;
+    z-index: 100;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    color: var(--cor-primaria);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--cor-primaria);
+}
+
+/* 4. BANNER PRINCIPAL (HERO) */
+.hero {
+    /* Imagem de fundo temporária pegando direto da internet (Unsplash) */
+    background: linear-gradient(rgba(44, 62, 80, 0.7), rgba(44, 62, 80, 0.8)), 
+                url('https://images.unsplash.com/photo-1583337130417-3346a1be7dee?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80') center/cover;
+    height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+.hero-content h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Botão de Chamada para Ação (Call to Action) */
+.btn-principal {
+    background-color: var(--cor-primaria);
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px; /* Deixa o botão arredondado */
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.btn-principal:hover {
+    background-color: #e67e22; /* Fica mais escuro ao passar o mouse */
+    transform: scale(1.05);
+}
+
+/* 5. SEÇÃO DE DEPARTAMENTOS/PRODUTOS */
+#produtos {
+    padding: 60px 5%;
+    text-align: center;
+    background-color: var(--cor-fundo);
+}
+
+#produtos h2 {
+    color: var(--cor-secundaria);
+    margin-bottom: 40px;
+    font-size: 2.2rem;
+}
+
+.cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap; /* Faz os cartões caírem para a linha de baixo no celular */
+}
+
+.card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 300px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px); /* Efeito de pular ao passar o mouse */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.card h3 {
+    color: var(--cor-primaria);
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+/* 6. RODAPÉ */
+footer {
+    background-color: var(--cor-secundaria);
+    color: white;
+    padding: 40px 5%;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 30px;
+    text-align: center;
+}
+
+.info-loja h3 {
+    color: var(--cor-primaria);
+    margin-bottom: 15px;
+}
+
+.redes-sociais a {
+    color: var(--cor-primaria);
+    text-decoration: none;
+    font-size: 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.redes-sociais a:hover {
+    color: white;
+}
+
+/* 7. BOTÃO WHATSAPP FLUTUANTE */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: var(--cor-whatsapp);
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 1000;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.1); /* Dá um zoom no botão */
+    background-color: #1ebe57;
+}
+
+/* 8. RESPONSIVIDADE (Ajustes para as telas de celular) */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column; /* Coloca o logo em cima e o menu embaixo */
+        gap: 15px;
+    }
+    
+    .hero-content h2 {
+        font-size: 2rem;
+    }
+}

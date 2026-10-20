@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Rações e Variedades</title>
+    <meta name="description" content="O melhor para o seu pet. Rações, acessórios e farmácia com atendimento especializado.">
+
+    <!-- Google Fonts: Poppins (Moderna, arredondada e amigável) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome (Ícones) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuração de Cores (Baseada na Logo Amarela e Preta) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        petyellow: '#FFD700', /* Amarelo vibrante inspirado na logo */
+                        petblack: '#121212',  /* Preto profundo para contraste e elegância */
+                        petgray: '#F8F9FA'    /* Fundo super claro, estilo feed limpo */
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Ajustes finos adicionais */
+        body { font-family: 'Poppins', sans-serif; }
+        
+        /* Ocultar barra de rolagem (opcional para containers horizontais) */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Borda gradiente para os "Destaques/Highlights" */
+        .story-ring {
+            background: linear-gradient(45deg, #FFD700, #FF8C00);
+            padding: 3px;
+            border-radius: 50%;
+        }
+
+        /* Sombra hiper suave estilo Apple/Instagram */
+        .shadow-insta {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-white text-petblack antialiased">
+
+    <!-- NAVBAR (Estilo App, limpa e fixada) -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md border-b border-gray-100 z-50 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#inicio" class="flex items-center gap-3 group">
+                <img src="perfil1.png" alt="Logo Pet Rações e Variedades" class="h-14 w-auto object-contain transition-transform group-hover:scale-105">
+                
+                <span class="font-bold text-lg hidden md:block tracking-tight">Pet Rações <br><span class="text-sm font-normal text-gray-500">e Variedades</span></span>
+            </a>
+
+            <!-- Links Desktop -->
+            <div class="hidden md:flex items-center gap-8 font-medium">
+                <a href="#inicio" class="hover:text-yellow-500 transition-colors">Início</a>
+                <a href="#departamentos" class="hover:text-yellow-500 transition-colors">Departamentos</a>
+                <a href="#galeria" class="hover:text-yellow-500 transition-colors">Galeria</a>
+                <a href="#contato" class="bg-petblack text-petyellow px-6 py-2.5 rounded-full hover:bg-gray-800 transition-transform hover:scale-105 shadow-md">Contato</a>
+            </div>
+
+            <!-- Botão Menu Mobile -->
+            <button id="menu-btn" class="md:hidden text-2xl text-petblack focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Menu Mobile (Escondido) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-100 shadow-lg absolute w-full">
+            <div class="flex flex-col p-4 font-medium text-center gap-4">
+                <a href="#inicio" class="py-2 hover:bg-gray-50 rounded-xl">Início</a>
+                <a href="#departamentos" class="py-2 hover:bg-gray-50 rounded-xl">Departamentos</a>
+                <a href="#galeria" class="py-2 hover:bg-gray-50 rounded-xl">Galeria</a>
+                <a href="#contato" class="py-3 mt-2 bg-petblack text-petyellow rounded-xl">Contato</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="pt-28 pb-16 md:pt-32 md:pb-20 bg-petyellow relative overflow-hidden">
+        <!-- Elemento de fundo decorativo -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-white opacity-20 rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3"></div>
+        
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center gap-12">
+            <!-- Textos -->
+            <div class="w-full md:w-1/2 text-center md:text-left">
+                <div class="inline-block bg-white/30 backdrop-blur-sm text-petblack font-semibold px-4 py-1.5 rounded-full text-sm mb-6 shadow-sm border border-black/5">
+                    <i class="fa-solid fa-paw mr-2"></i> A loja mais amada da cidade
+                </div>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-petblack leading-[1.1] mb-6">
+                    Tudo que o seu <br>
+                    <span class="relative inline-block mt-2">
+                        <span class="relative z-10 text-white bg-petblack px-3 py-1 rounded-xl transform -rotate-2 inline-block shadow-lg">melhor amigo</span>
+                    </span> precisa!
+                </h1>
+                <p class="text-lg text-petblack/80 font-medium mb-8 max-w-md mx-auto md:mx-0">
+                    Rações selecionadas, farmácia completa e os melhores acessórios para quem você ama.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start">
+                    <a href="#contato" class="w-full sm:w-auto bg-petblack text-petyellow font-bold text-lg px-8 py-4 rounded-full shadow-xl hover:-translate-y-1 hover:shadow-2xl transition-all flex items-center justify-center gap-3">
+                        Visitar a Loja <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="https://wa.me/5583986344526" target="_blank" class="w-full sm:w-auto bg-white text-petblack font-bold text-lg px-8 py-4 rounded-full shadow-md hover:bg-gray-50 transition-all flex items-center justify-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-green-500 text-xl"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Imagem Destacada -->
+            <div class="w-full md:w-1/2 relative">
+                <!-- Frame estilo foto moderna -->
+                <div class="relative bg-white p-3 rounded-[2.5rem] shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500 max-w-md mx-auto">
+                    <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=800&q=80" alt="Cachorro feliz com compras" class="w-full h-[400px] object-cover rounded-[2rem]">
+                    
+                    <!-- Selo flutuante (like Instagram sticker) -->
+                    <div class="absolute -bottom-6 -left-6 bg-petblack text-white p-4 rounded-2xl shadow-xl flex items-center gap-4 animate-bounce">
+                        <div class="text-petyellow text-3xl"><i class="fa-solid fa-heart"></i></div>
+                        <div>
+                            <p class="font-bold leading-tight">Feito com</p>
+                            <p class="text-sm text-gray-300">muito amor!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPARTAMENTOS (Estilo Destaques do Instagram) -->
+    <section id="departamentos" class="py-16 bg-white border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-center font-bold text-2xl mb-10 text-petblack">Nossos Departamentos</h2>
+            
+            <!-- Scroll horizontal no mobile, Grid no Desktop -->
+            <div class="flex overflow-x-auto hide-scrollbar gap-6 md:gap-10 pb-6 justify-start md:justify-center px-2">
+                
+                <!-- Highlight 1 -->
+                <div class="flex flex-col items-center gap-3 flex-shrink-0 cursor-pointer group">
+                    <div class="story-ring group-hover:scale-105 transition-transform duration-300 shadow-md">
+                        <div class="bg-white p-1 rounded-full">
+                            <div class="w-20 h-20 md:w-24 md:h-24 bg-gray-50 rounded-full flex items-center justify-center overflow-hidden">
+                                <img src="racoes.png" alt="Rações" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                    <span class="font-medium text-sm md:text-base">Rações</span>
+                </div>
+
+                <!-- Highlight 2 -->
+                <div class="flex flex-col items-center gap-3 flex-shrink-0 cursor-pointer group">
+                    <div class="story-ring group-hover:scale-105 transition-transform duration-300 shadow-md">
+                        <div class="bg-white p-1 rounded-full">
+                            <div class="w-20 h-20 md:w-24 md:h-24 bg-gray-50 rounded-full flex items-center justify-center overflow-hidden">
+                                <img src="petiscos.png" alt="Farmácia" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                    <span class="font-medium text-sm md:text-base">Petiscos</span>
+                </div>
+
+                <!-- Highlight 3 -->
+                <div class="flex flex-col items-center gap-3 flex-shrink-0 cursor-pointer group">
+                    <div class="story-ring group-hover:scale-105 transition-transform duration-300 shadow-md">
+                        <div class="bg-white p-1 rounded-full">
+                            <div class="w-20 h-20 md:w-24 md:h-24 bg-gray-50 rounded-full flex items-center justify-center overflow-hidden">
+                                <img src="acessorios.png" alt="Acessórios" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                    <span class="font-medium text-sm md:text-base">Acessórios</span>
+                </div>
+
+                <!-- Highlight 4 -->
+                <div class="flex flex-col items-center gap-3 flex-shrink-0 cursor-pointer group">
+                    <div class="story-ring group-hover:scale-105 transition-transform duration-300 shadow-md">
+                        <div class="bg-white p-1 rounded-full">
+                            <div class="w-20 h-20 md:w-24 md:h-24 bg-gray-50 rounded-full flex items-center justify-center overflow-hidden">
+                                <img src="brinquedos.png" alt="Brinquedos" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                    <span class="font-medium text-sm md:text-base">Brinquedos</span>
+                </div>
+
+                                <!-- Highlight 5 -->
+                <div class="flex flex-col items-center gap-3 flex-shrink-0 cursor-pointer group">
+                    <div class="story-ring group-hover:scale-105 transition-transform duration-300 shadow-md">
+                        <div class="bg-white p-1 rounded-full">
+                            <div class="w-20 h-20 md:w-24 md:h-24 bg-gray-50 rounded-full flex items-center justify-center overflow-hidden">
+                                <img src="higiene pet.png" alt="higiene pet" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                    <span class="font-medium text-sm md:text-base">Higiene Pet</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA / FEED INSTAGRAM -->
+    <section id="galeria" class="py-16 bg-petgray">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Cabeçalho do Perfil -->
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-10 mb-10">
+                <!-- Foto de Perfil (Logo) -->
+                <div class="story-ring flex-shrink-0">
+                    
+                    <div class="bg-white p-1 rounded-full">
+                        
+                        <img src="perfil1.png" alt="Perfil" class="w-28 h-28 md:w-36 md:h-36 rounded-full object-contain bg-white">
+                    </div>
+                </div>
+
+                <!-- Infos do Perfil -->
+                <div class="flex flex-col w-full text-center md:text-left">
+                    <div class="flex flex-col md:flex-row items-center gap-4 mb-4">
+                        <h2 class="text-xl md:text-2xl font-semibold">@pet_racoesevariedades</h2>
+                        <a href="https://www.instagram.com/pet_racoesevariedades?vrfl=MWlxODg4bjQ1cmw4cA%3D%3D" target="_blank" class="bg-petblack text-petyellow px-6 py-1.5 rounded-lg font-bold text-sm hover:bg-gray-800 transition shadow-md w-full md:w-auto">
+                            Seguir
+                        </a>
+                    </div>
+                    
+                    <div class="hidden md:flex gap-8 mb-4">
+                        <span><strong class="text-lg">+500</strong> publicações</span>
+                        <span><strong class="text-lg">10.5k</strong> seguidores</span>
+                    </div>
+
+                    <div class="text-sm md:text-base">
+                        <p class="font-bold">Pet Rações e Variedades!</p>
+                        <p class="text-gray-600">Rações para cães, gatos, pássaros e aves 🐕🐶🐈‍🦜</p>
+<p class="text-gray-600">Acessórios e perfumaria para seu PET 🐾</p>
+                        <p class="text-gray-600">📍 João Pessoa - PB</p>
+                        
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grade do Feed (Grid) -->
+            <div class="grid grid-cols-3 gap-1 md:gap-4">
+                
+                <!-- Post 1 -->
+                <div class="relative group aspect-square bg-gray-200 overflow-hidden cursor-pointer rounded-sm md:rounded-xl">
+                    <img src="acessorios.png" alt="acessorios" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <!-- Overlay Hover -->
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                        <div class="text-white font-bold flex items-center gap-2 text-sm md:text-xl"><i class="fa-solid fa-heart"></i> 342</div>
+                        <div class="text-white font-bold hidden md:flex items-center gap-2 text-xl"><i class="fa-solid fa-comment text-white/90"></i> 12</div>
+                    </div>
+                </div>
+
+                <!-- Post 2 -->
+                <div class="relative group aspect-square bg-gray-200 overflow-hidden cursor-pointer rounded-sm md:rounded-xl">
+                    <img src="brinquedos.png" alt="brinquedos" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                        <div class="text-white font-bold flex items-center gap-2 text-sm md:text-xl"><i class="fa-solid fa-heart"></i> 510</div>
+                    </div>
+                </div>
+
+                <!-- Post 3 -->
+                <div class="relative group aspect-square bg-gray-200 overflow-hidden cursor-pointer rounded-sm md:rounded-xl">
+                    <img src="loja3.png" alt="petiscos" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                        <div class="text-white font-bold flex items-center gap-2 text-sm md:text-xl"><i class="fa-solid fa-heart"></i> 189</div>
+                    </div>
+                </div>
+
+                <!-- Post 4 -->
+                <div class="relative group aspect-square bg-gray-200 overflow-hidden cursor-pointer rounded-sm md:rounded-xl">
+                    <img src="loja2.png" alt="Acessórios Pet" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                        <div class="text-white font-bold flex items-center gap-2 text-sm md:text-xl"><i class="fa-solid fa-heart"></i> 274</div>
+                    </div>
+                </div>
+
+                <!-- Post 5 -->
+                <div class="relative group aspect-square bg-gray-200 overflow-hidden cursor-pointer rounded-sm md:rounded-xl">
+                    <img src="loja1.png" alt="Ração Premium" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                        <div class="text-white font-bold flex items-center gap-2 text-sm md:text-xl"><i class="fa-solid fa-heart"></i> 402</div>
+                    </div>
+                </div>
+
+                <!-- Post 6 -->
+                <div class="relative group aspect-square bg-gray-200 overflow-hidden cursor-pointer rounded-sm md:rounded-xl">
+                    <img src="remedio.png" alt="remedio" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-opacity duration-300">
+                        <div class="text-white font-bold flex items-center gap-2 text-sm md:text-xl"><i class="fa-solid fa-heart"></i> 621</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER / CONTATO -->
+    <footer id="contato" class="bg-petblack text-white pt-16 pb-8 border-t-[6px] border-petyellow">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-16 mb-12">
+                
+                <!-- Info Loja -->
+                <div class="text-center md:text-left">
+                    <div class="bg-white inline-block p-2 rounded-2xl mb-6">
+                        <img src="perfil1.png" alt="Pet Rações" class="h-16 object-contain">
+                    </div>
+                    <p class="text-gray-400 text-sm font-medium mb-6 leading-relaxed">
+                         Alimentação saudável para promover longevidade e utilidades que facilitam a rotina e trazem mais diversão para a sua casa. Tudo o que o seu companheiro precisa para viver bem, com a atenção e o carinho que ele merece.
+                    </p>
+                  
+                </div>
+
+                <!-- Contato -->
+                <div class="text-center md:text-left">
+                    <h3 class="text-petyellow font-bold text-lg mb-6 uppercase tracking-wider">Fale Conosco</h3>
+                    <ul class="space-y-4 text-gray-300 font-medium">
+                        <li class="flex items-center justify-center md:justify-start gap-3">
+                            <i class="fa-brands fa-whatsapp text-petyellow text-xl"></i>
+                            <span>(83) 98634-4526</span>
+                        </li>
+                        <li class="flex items-start justify-center md:justify-start gap-3">
+    <a href="https://www.google.com/maps/place/Pet+Ra%C3%A7%C3%B5es+e+Variedades/@-7.1429961,-34.9103706,17z/data=!3m1!4b1!4m6!3m5!1s0x7ace9b722233c57:0xd74add05230f84bc!8m2!3d-7.1429961!4d-34.9103706!16s%2Fg%2F11t_zzpt0l?entry=ttu&g_ep=EgoyMDI2MTAxNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="flex items-start gap-3 hover:opacity-80 transition-opacity">
+        <i class="fa-solid fa-location-dot text-petyellow text-xl mt-1"></i>
+        <span>R. CORONEL JOCA VELHO, 433 - Alto do Mateus<br>João Pessoa - PB</span>
+    </a>
+    </li>
+
+<div class="w-full h-64 md:h-80 rounded-2xl overflow-hidden shadow-lg border border-gray-200 mt-4">
+    <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3958.852961451836!2d-34.9103706!3d-7.1429961!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7ace9b722233c57%3A0xd74add05230f84bc!2sPet%20Ra%C3%A7%C3%B5es%20e%20Variedades!5e0!3m2!1spt-BR!2sbr!4v1792514714793!5m2!1spt-BR!2sbr" 
+        class="w-full h-full border-0" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="strict-origin-when-cross-origin">
+    </iframe>
+</div>
+
+
+                    </ul>
+                </div>
+
+                <!-- Horários -->
+                <div class="text-center md:text-left">
+                    <h3 class="text-petyellow font-bold text-lg mb-6 uppercase tracking-wider">Horário de funcionamento</h3>
+                    <ul class="space-y-3 text-gray-300 font-medium">
+                        <li class="flex justify-center md:justify-between items-center gap-4 border-b border-gray-800 pb-2">
+                            <span>Seg - Dom:</span>
+                            <span class="text-white">07:30 - 12:00<br>
+                            14:00 - 19:30</span>
+                        </li>
+                    
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2024 Pet Rações e Variedades. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÃO FLUTUANTE WHATSAPP (Estilo Moderno) -->
+    <a href="https://wa.me/5583986344526" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-[0_10px_20px_rgba(34,197,94,0.4)] hover:bg-green-600 hover:scale-110 hover:-translate-y-1 transition-all duration-300 z-50">
+        <i class="fa-brands fa-whatsapp"></i>
+        <!-- Ping Animation -->
+        <span class="absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-20 animate-ping"></span>
+    </a>
+
+    <!-- Script para o Menu Mobile -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const links = mobileMenu.querySelectorAll('a');
+
+        // Toggle Menu
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuBtn.querySelector('i');
+            if(mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        });
+
+        // Fechar ao clicar num link
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuBtn.querySelector('i').classList.replace('fa-xmark', 'fa-bars');
+            });
+        });
+    </script>
+</body>
+</html>
